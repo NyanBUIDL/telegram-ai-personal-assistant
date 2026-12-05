@@ -37,7 +37,8 @@ def parse_vietnamese_datetime(
     elif "cuoi thang" in value:
         next_month = (now.replace(day=28) + timedelta(days=4)).replace(day=1)
         base = next_month - timedelta(days=1)
-    for name, weekday in WEEKDAYS.items():
+    for name, weekday in sorted(WEEKDAYS.items(), key=lambda item: len(item[0]), reverse=True):
+        # "thu bay" contains "thu ba"; the longer name has to win.
         if name in value:
             delta = (weekday - now.weekday()) % 7
             if delta == 0 or "tuan sau" in value:
