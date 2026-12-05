@@ -117,6 +117,9 @@ def test_external_link_detection_avoids_plain_mentions_and_email() -> None:
         "Nội dung bình thường không có link",
         "Trao đổi với @Group_68Trading",
         "Email support@example.com",
+        "Gửi giúp file report.pdf",
+        "Dùng node.js và archive.tar.gz",
+        "Ảnh banner.PNG",
     ):
         assert not message_contains_external_link(
             SimpleNamespace(message=text, entities=[], media=None)
