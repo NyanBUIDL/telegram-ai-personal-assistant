@@ -112,7 +112,22 @@ tg-assistant purge        xóa dữ liệu local/credential qua cụm xác nhậ
 ## Dashboard quản trị local
 
 Backend quản trị chạy cùng worker tại `http://127.0.0.1:8765` và không lắng nghe mạng LAN.
-Sau khi chạy `start.bat`, lấy mã đăng nhập một lần trong terminal:
+
+Giao diện là ứng dụng Vite trong `dashboard-prototype/`. Thư mục `dashboard-prototype/dist/`
+là kết quả build và không được commit. `start.ps1` chỉ tạo `.venv`, cài dependency Python
+và khởi động CLI; script này không chạy npm. Máy mới cần Node.js, rồi trong
+`dashboard-prototype/`:
+
+```powershell
+npm install
+npm run build
+```
+
+Lệnh build tạo `dashboard-prototype/dist/client`, đúng đường dẫn mặc định mà Admin API
+dùng để phục vụ UI. Khi thư mục đó chưa có, `http://127.0.0.1:8765` trả JSON trạng thái
+Admin API với `dashboard_built: false` thay vì giao diện.
+
+Sau khi chạy `start.bat` và đã build UI, lấy mã đăng nhập một lần trong terminal:
 
 ```powershell
 .\.venv\Scripts\tg-assistant.exe dashboard-code

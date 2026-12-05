@@ -7,9 +7,12 @@
 ## Bắt đầu
 
 1. Chạy `start.bat`.
-2. Mở `http://127.0.0.1:8765`.
-3. Lấy mã đăng nhập bằng `.\.venv\Scripts\tg-assistant.exe dashboard-code`.
-4. Nhập mã 8 số. Phiên đăng nhập được giữ bằng cookie HttpOnly.
+2. Nếu `http://127.0.0.1:8765` trả JSON `dashboard_built: false`, cài Node.js rồi trong
+   `dashboard-prototype/` chạy `npm install` và `npm run build`. `start.ps1` không build
+   frontend.
+3. Mở `http://127.0.0.1:8765`.
+4. Lấy mã đăng nhập bằng `.\.venv\Scripts\tg-assistant.exe dashboard-code`.
+5. Nhập mã 8 số. Phiên đăng nhập được giữ bằng cookie HttpOnly.
 
 ## Cấp quyền cho nguồn
 

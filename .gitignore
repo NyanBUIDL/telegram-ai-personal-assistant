@@ -1,16 +1,25 @@
+# Python virtualenv and bytecode
 .venv/
-node_modules/
 __pycache__/
 *.py[cod]
+*.egg-info/
+
+# Tool caches
 .pytest_cache/
 .ruff_cache/
 .coverage
 htmlcov/
+coverage/
+
+# Secrets and local config. .env.example stays tracked.
 .env
 *.session
 *.session-journal
+
+# Local runtime data
 data/
 logs/
+.logs/
 backups/
 downloads/
 *.sql
@@ -21,16 +30,23 @@ downloads/
 *.db
 *.sqlite
 *.sqlite3
-.logs/
-test-results/
 qdrant_data/
-dist/
-build/
-*.egg-info/
 .tg-assistant.lock
 .tg-assistant.pid
 
-# Local browser automation state and audit traces
+# Dependencies and build outputs (including dashboard-prototype/node_modules and dist/)
+**/node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.output/
+.turbo/
+out/
+*.tsbuildinfo
+
+# Test and browser automation caches, plus runtime logs/screenshots
+test-results/
 .playwright-cli/
 .playwright-mcp/
 output/
