@@ -3,7 +3,11 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from tg_assistant.db.base import Base
+from tg_assistant.db.models import PendingAction
 from tg_assistant.services.actions import PendingActionService
 
 
@@ -44,6 +48,41 @@ async def test_pending_action_expiry_and_owner(session) -> None:
     with pytest.raises(TimeoutError):
         await service.confirm(session, action.action_id, 42)
     assert action.status == "expired"
+
+
+@pytest.mark.asyncio
+async def test_expired_confirm_survives_caller_rollback() -> None:
+    """Confirm must keep status expired when the caller rolls back the error."""
+    engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+    sessions = async_sessionmaker(engine, expire_on_commit=False)
+    svc = PendingActionService(ttl_seconds=0)
+    try:
+        async with sessions() as s:
+            action = await svc.create(
+                s,
+                action_type="create_task",
+                requested_by=42,
+                payload={"title": "x"},
+            )
+            await s.commit()
+            aid = action.action_id
+        async with sessions() as s:
+            try:
+                await svc.confirm(s, aid, 42)
+                await s.commit()
+            except TimeoutError:
+                await s.rollback()
+        async with sessions() as s:
+            rows = (
+                await s.scalars(select(PendingAction).where(PendingAction.status == "pending"))
+            ).all()
+            assert not rows
+            stored = await s.get(PendingAction, aid)
+            assert stored is not None and stored.status == "expired"
+    finally:
+        await engine.dispose()
 
 
 @pytest.mark.asyncio

@@ -159,6 +159,10 @@ class PendingActionService:
             raise ValueError("Action đã được sử dụng")
         if expiry <= now:
             action.status = "expired"
+            # Callers treat TimeoutError as a failed request and roll the session
+            # back. Commit the terminal status first so /pending_actions does not
+            # keep showing an action that confirm already rejected as expired.
+            await session.commit()
             raise TimeoutError("Action đã hết hạn")
         action.status = "confirmed"
         action.confirmed_at = now
