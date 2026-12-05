@@ -14,7 +14,7 @@ from sqlalchemy.dialects.mysql import insert as mysql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
-from telethon import TelegramClient, events
+from telethon import TelegramClient, events, utils
 from telethon.errors import FloodWaitError
 from telethon.tl import types
 
@@ -231,9 +231,12 @@ class UserClientAdapter:
             )
         except Exception as exc:
             raise ValueError("Không tìm thấy tài khoản/channel Telegram theo handle này.") from exc
-        sender_id = getattr(entity, "id", None)
-        if sender_id is None:
-            raise ValueError("Telegram không trả về định danh người đăng hợp lệ.")
+        try:
+            # entity.id is the raw channel id. Messages store the marked peer
+            # id from message.sender_id, which is what get_peer_id returns.
+            sender_id = utils.get_peer_id(entity)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Telegram không trả về định danh người đăng hợp lệ.") from exc
         username = getattr(entity, "username", None)
         display_name = (
             getattr(entity, "title", None)

@@ -408,10 +408,13 @@ def create_admin_app(context: AdminContext) -> FastAPI:
             return {}
         needle = query.lstrip("@").casefold()
         identities: dict[int, dict[str, object]] = {}
-        if query.lstrip("-").isdigit():
-            identities[int(query.lstrip("-"))] = {
-                "sender_id": int(query.lstrip("-")),
-                "display_name": f"Sender {query.lstrip('-')}",
+        if query.isdigit() or (query.startswith("-") and query[1:].isdigit()):
+            # Keep the Telegram marked ID, including the leading minus on
+            # channel IDs. lstrip("-") would turn -100… into a different user.
+            sender_id = int(query)
+            identities[sender_id] = {
+                "sender_id": sender_id,
+                "display_name": f"Sender {sender_id}",
                 "username": None,
                 "kind": "account",
             }
@@ -421,8 +424,10 @@ def create_admin_app(context: AdminContext) -> FastAPI:
             title = (source.title or "").casefold()
             if needle not in {username, title} and needle not in title:
                 continue
-            raw_chat_id = str(source.chat_id)
-            sender_id = int(raw_chat_id[4:]) if raw_chat_id.startswith("-100") else abs(source.chat_id)
+            # Dialog IDs are already Telethon marked peer IDs, the same form
+            # stored in telegram_messages.sender_id. Stripping -100 or abs()
+            # selects a different account.
+            sender_id = int(source.chat_id)
             label = source.title or (f"@{source.username}" if source.username else f"Sender {sender_id}")
             identities[sender_id] = {
                 "sender_id": sender_id,

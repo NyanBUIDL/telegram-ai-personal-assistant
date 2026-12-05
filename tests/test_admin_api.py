@@ -512,3 +512,78 @@ def test_learning_job_json_preserves_reconciliation_warning_contract() -> None:
     assert payload["evaluated"] == 10
     assert payload["vectors_before"] == 257
     assert payload["vectors_after"] == 41
+
+
+async def test_history_sender_filter_uses_marked_telegram_ids(admin_client) -> None:
+    """Channel sender IDs must match the marked IDs stored on messages."""
+    client, secret = admin_client
+    group_id = -1001315055119
+    marked_sender = -1009876543210
+    bare_sender = 9876543210
+    sign_stripped = 1009876543210
+    now = datetime.now(UTC)
+    async with client._transport.app.state.admin_context.database.session() as session:
+        session.add(
+            TelegramChat(
+                chat_id=marked_sender,
+                title="Linked News",
+                username="linkednews",
+                chat_type="channel",
+            )
+        )
+        session.add_all(
+            [
+                TelegramMessage(
+                    chat_id=group_id,
+                    message_id=201,
+                    sender_id=marked_sender,
+                    text="Bài của channel",
+                    sent_at=now,
+                ),
+                TelegramMessage(
+                    chat_id=group_id,
+                    message_id=202,
+                    sender_id=bare_sender,
+                    text="User trùng raw channel id",
+                    sent_at=now,
+                ),
+                TelegramMessage(
+                    chat_id=group_id,
+                    message_id=203,
+                    sender_id=sign_stripped,
+                    text="User trùng ID bị mất dấu âm",
+                    sent_at=now,
+                ),
+            ]
+        )
+    login = await client.post(
+        "/api/v1/auth/login", json={"code": dashboard_login_code(secret)}
+    )
+    csrf = login.json()["csrf_token"]
+
+    by_name = await client.get(
+        f"/api/v1/groups/{group_id}/history-delete-candidates",
+        params={"mode": "sender", "sender_query": "linkednews"},
+    )
+    assert by_name.status_code == 200
+    assert [item["message_id"] for item in by_name.json()["items"]] == [201]
+    assert by_name.json()["resolved_senders"][0]["sender_id"] == marked_sender
+
+    by_id = await client.get(
+        f"/api/v1/groups/{group_id}/history-delete-candidates",
+        params={"mode": "sender", "sender_query": str(marked_sender)},
+    )
+    assert by_id.status_code == 200
+    assert [item["message_id"] for item in by_id.json()["items"]] == [201]
+
+    preview = await client.post(
+        f"/api/v1/groups/{group_id}/history-delete-preview",
+        json={
+            "mode": "sender",
+            "sender_query": str(marked_sender),
+            "selected_message_ids": [201],
+        },
+        headers={"X-CSRF-Token": csrf},
+    )
+    assert preview.status_code == 201
+    assert preview.json()["payload"]["sender_ids"] == [marked_sender]
