@@ -120,6 +120,64 @@ def is_implicitly_trusted_message(
     )
 
 
+_FILENAME_EXTENSIONS = frozenset(
+    {
+        "7z",
+        "apk",
+        "avi",
+        "csv",
+        "dmg",
+        "doc",
+        "docx",
+        "exe",
+        "gif",
+        "gz",
+        "htm",
+        "html",
+        "iso",
+        "jpeg",
+        "jpg",
+        "js",
+        "json",
+        "log",
+        "md",
+        "mkv",
+        "mov",
+        "mp3",
+        "mp4",
+        "ogg",
+        "pdf",
+        "png",
+        "ppt",
+        "pptx",
+        "py",
+        "rar",
+        "sql",
+        "svg",
+        "tar",
+        "toml",
+        "ts",
+        "txt",
+        "wav",
+        "webp",
+        "xls",
+        "xlsx",
+        "yaml",
+        "yml",
+        "zip",
+    }
+)
+
+
+def _bare_filename(match: re.Match[str]) -> bool:
+    """Bare domains such as example.com stay links; report.pdf does not."""
+    text = match.group(0)
+    lowered = text.casefold()
+    if "://" in lowered or lowered.startswith("www.") or "/" in text:
+        return False
+    return lowered.rsplit(".", 1)[-1] in _FILENAME_EXTENSIONS
+
+
 def message_contains_external_link(message: Any) -> bool:
     entities = getattr(message, "entities", None) or []
     if any(
@@ -131,7 +189,8 @@ def message_contains_external_link(message: Any) -> bool:
     webpage = getattr(media, "webpage", None)
     if getattr(webpage, "url", None):
         return True
-    return bool(EXTERNAL_LINK_RE.search(getattr(message, "message", None) or ""))
+    text = getattr(message, "message", None) or ""
+    return any(not _bare_filename(match) for match in EXTERNAL_LINK_RE.finditer(text))
 
 
 def message_media_kind(message: Any) -> str:
