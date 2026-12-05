@@ -35,6 +35,15 @@ class SearchQuery:
 
 
 FILTER_RE = re.compile(r"(?P<name>in|from|after|before|has|type):(?P<value>\S+)")
+FILE_MEDIA_KINDS = ("image", "video", "document", "audio")
+
+
+def media_kind_clause(kind: str):
+    """Match the media kind stored at sync time, not every attachment."""
+    value = TelegramMessage.metadata_json["media_kind"].as_string()
+    if kind == "file":
+        return value.in_(FILE_MEDIA_KINDS)
+    return value == kind
 
 
 def parse_search_query(raw: str) -> SearchQuery:
@@ -136,7 +145,7 @@ class SearchService:
                 )
             )
         elif parsed.has:
-            filters.append(TelegramMessage.has_media.is_(True))
+            filters.append(media_kind_clause(parsed.has))
         if parsed.content_type == "task":
             filters.append(
                 or_(

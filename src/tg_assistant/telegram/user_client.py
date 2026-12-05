@@ -142,6 +142,8 @@ def message_media_kind(message: Any) -> str:
     mime_type = str(getattr(document, "mime_type", "") or "").lower()
     if mime_type.startswith("image/"):
         return "image"
+    if mime_type.startswith("audio/"):
+        return "audio"
     if mime_type.startswith("video/") or getattr(message, "video", None) is not None:
         return "video"
     if document is not None:

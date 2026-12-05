@@ -161,3 +161,69 @@ def test_search_filter_parser() -> None:
     assert parsed.has == "link"
     assert parsed.content_type == "task"
     assert parsed.before is not None and parsed.before.day == 1
+
+
+@pytest.mark.asyncio
+async def test_has_filters_follow_media_kind_not_any_attachment(session) -> None:
+    session.add(TelegramChat(chat_id=400, title="Media", chat_type="group"))
+    await session.flush()
+    now = datetime.now(UTC)
+    session.add_all(
+        [
+            TelegramMessage(
+                chat_id=400,
+                message_id=1,
+                text="ảnh báo cáo",
+                sent_at=now,
+                has_media=True,
+                metadata_json={"media_kind": "image"},
+            ),
+            TelegramMessage(
+                chat_id=400,
+                message_id=2,
+                text="video báo cáo",
+                sent_at=now,
+                has_media=True,
+                metadata_json={"media_kind": "video"},
+            ),
+            TelegramMessage(
+                chat_id=400,
+                message_id=3,
+                text="ghi âm báo cáo",
+                sent_at=now,
+                has_media=True,
+                metadata_json={"media_kind": "audio"},
+            ),
+            TelegramMessage(
+                chat_id=400,
+                message_id=4,
+                text="file báo cáo",
+                sent_at=now,
+                has_media=True,
+                metadata_json={"media_kind": "document"},
+            ),
+            TelegramMessage(
+                chat_id=400,
+                message_id=5,
+                text="preview báo cáo https://example.com",
+                sent_at=now,
+                has_media=True,
+                metadata_json={"media_kind": "none"},
+            ),
+        ]
+    )
+    policy = PolicyEngine()
+    await policy.apply_template(session, 400, "knowledge")
+    await session.flush()
+    service = SearchService(policy)
+
+    async def ids(query: str) -> set[int]:
+        rows = await service.keyword(
+            session, query, owner_id=1, actor_id=1, chat_ids=[400]
+        )
+        return {row.message_id for row in rows}
+
+    assert await ids("báo cáo has:image") == {1}
+    assert await ids("báo cáo has:audio") == {3}
+    assert await ids("báo cáo has:document") == {4}
+    assert await ids("báo cáo has:file") == {1, 2, 3, 4}

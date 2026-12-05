@@ -18,7 +18,7 @@ from ..db.models import (
 )
 from ..policy import PolicyEngine
 from ..security import redact
-from ..services.search import SearchService, parse_search_query
+from ..services.search import SearchService, media_kind_clause, parse_search_query
 from .engine import AiEngine
 from .local_first import (
     PRESETS,
@@ -342,7 +342,7 @@ class RagService:
                     )
                 )
             elif parsed.has:
-                reference_filters.append(TelegramMessage.has_media.is_(True))
+                reference_filters.append(media_kind_clause(parsed.has))
             if parsed.content_type == "task":
                 reference_filters.append(
                     or_(

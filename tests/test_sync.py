@@ -22,6 +22,7 @@ from tg_assistant.telegram.user_client import (
     extract_group_ai_question,
     is_implicitly_trusted_message,
     message_contains_external_link,
+    message_media_kind,
 )
 
 
@@ -93,6 +94,16 @@ def test_auto_moderation_implicit_trust_rules() -> None:
             owner_id=11,
             chat_id=-1001,
         )
+
+
+def test_audio_documents_are_not_classified_as_generic_files() -> None:
+    audio = SimpleNamespace(photo=None, document=SimpleNamespace(mime_type="audio/mpeg"), video=None)
+    image = SimpleNamespace(photo=object(), document=None, video=None)
+    video = SimpleNamespace(photo=None, document=SimpleNamespace(mime_type="video/mp4"), video=None)
+
+    assert message_media_kind(audio) == "audio"
+    assert message_media_kind(image) == "image"
+    assert message_media_kind(video) == "video"
 
 
 def test_external_link_detection_avoids_plain_mentions_and_email() -> None:
