@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 from sqlalchemy import func, select
+from telethon import utils
 from telethon.tl import types
 
 from tg_assistant.db.models import (
@@ -120,6 +121,37 @@ def test_external_link_detection_avoids_plain_mentions_and_email() -> None:
         assert not message_contains_external_link(
             SimpleNamespace(message=text, entities=[], media=None)
         )
+
+
+class _EntityClient:
+    def __init__(self, entity: object) -> None:
+        self.entity = entity
+
+    async def get_entity(self, _reference: str) -> object:
+        return self.entity
+
+
+@pytest.mark.asyncio
+async def test_sender_identity_uses_marked_peer_id_stored_on_messages() -> None:
+    channel = types.Channel(
+        id=9876543210,
+        title="Linked News",
+        photo=types.ChatPhotoEmpty(),
+        date=datetime.now(UTC),
+        broadcast=True,
+        username="linkednews",
+    )
+    user = types.User(id=77, first_name="Ada", username="ada_member")
+    adapter = object.__new__(UserClientAdapter)
+
+    adapter.client = _EntityClient(channel)
+    channel_identity = await adapter.resolve_sender_identity("@linkednews")
+    adapter.client = _EntityClient(user)
+    user_identity = await adapter.resolve_sender_identity("@ada_member")
+
+    assert channel_identity["sender_id"] == utils.get_peer_id(channel)
+    assert channel_identity["sender_id"] == -1009876543210
+    assert user_identity["sender_id"] == 77
 
 
 @pytest.mark.asyncio
