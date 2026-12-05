@@ -19,6 +19,12 @@ def test_vietnamese_time_parser() -> None:
     assert parse_vietnamese_datetime("sáng thứ Hai", now=now) == datetime(
         2026, 7, 27, 8, 0, tzinfo=tz
     )
+    assert parse_vietnamese_datetime("sáng thứ bảy", now=now) == datetime(
+        2026, 7, 25, 8, 0, tzinfo=tz
+    )
+    assert parse_vietnamese_datetime("chiều thứ ba", now=now) == datetime(
+        2026, 7, 28, 14, 0, tzinfo=tz
+    )
     assert parse_vietnamese_datetime("cuối tháng", now=now).date().isoformat() == "2026-07-31"
 
 
