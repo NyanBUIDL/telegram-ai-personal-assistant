@@ -2,8 +2,35 @@ from __future__ import annotations
 
 import pytest
 
-from tg_assistant.security import contains_secret, redact
+from tg_assistant.security import EncryptedSession, contains_secret, redact
 from tg_assistant.services.memory import MemoryService
+
+
+class _MemorySecretStore:
+    def __init__(self) -> None:
+        self.values: dict[str, str] = {}
+
+    def get(self, name: str) -> str | None:
+        return self.values.get(name)
+
+    def set(self, name: str, value: str) -> None:
+        self.values[name] = value
+
+
+def test_telethon_session_file_round_trip(tmp_path) -> None:
+    source = tmp_path / "account.session"
+    encrypted = tmp_path / "account.session.enc"
+    restored = tmp_path / "restored.session"
+    payload = b"SQLite format 3\x00telethon-session"
+    source.write_bytes(payload)
+    crypto = EncryptedSession(_MemorySecretStore())
+
+    crypto.encrypt_file(source, encrypted)
+    assert encrypted.read_bytes() != payload
+    crypto.decrypt_file(encrypted, restored)
+
+    assert restored.read_bytes() == payload
+    assert crypto.store.get("session_encryption_key")
 
 
 def test_secret_redaction() -> None:
