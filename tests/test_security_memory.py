@@ -42,6 +42,24 @@ def test_secret_redaction() -> None:
     assert contains_secret(token)
 
 
+def test_api_key_fields_and_phone_numbers_are_redacted() -> None:
+    value = {
+        "openai_api_key": "super-secret-value",
+        "apiKey": "another-secret",
+        "keyword_terms": ["airdrop"],
+        "note": "Gọi +84901234567 hoặc 0912345678",
+    }
+
+    redacted = redact(value)
+
+    assert redacted["openai_api_key"] == "[REDACTED]"
+    assert redacted["apiKey"] == "[REDACTED]"
+    assert redacted["keyword_terms"] == ["airdrop"]
+    assert "+84901234567" not in redacted["note"]
+    assert "0912345678" not in redacted["note"]
+    assert "[REDACTED]" in redacted["note"]
+
+
 def test_coingecko_key_is_detected_and_redacted() -> None:
     key = "CG-exampleSecretKey123456789012345"
 

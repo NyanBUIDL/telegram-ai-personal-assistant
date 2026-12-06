@@ -60,14 +60,17 @@ TOKEN_PATTERNS = [
     re.compile(r"\bCG-[A-Za-z0-9_-]{20,}\b"),
     re.compile(r"(?i)(api[_ -]?hash|password|token|secret|otp)\s*[:=]\s*\S+"),
     re.compile(r"\b[A-Fa-f0-9]{32}\b"),
+    re.compile(r"\+\d{8,15}\b"),
+    re.compile(r"\b0\d{8,11}\b"),
 ]
+SECRET_KEY_TERMS = ("password", "token", "secret", "hash", "otp", "api_key", "apikey")
 
 
 def redact(value: object) -> object:
     if isinstance(value, dict):
         return {
             key: "[REDACTED]"
-            if any(term in key.lower() for term in ("password", "token", "secret", "hash", "otp"))
+            if any(term in key.lower() for term in SECRET_KEY_TERMS)
             else redact(item)
             for key, item in value.items()
         }
