@@ -121,7 +121,7 @@ Không có lỗi console sau reload đã đăng nhập. Lỗi 401 duy nhất ở
 |---|---|---|---|---|---|---|
 | B-01 | Hiển thị tên/username/Chat ID/type | PASS | Directory và detail hiển thị đủ; “không username” rõ | `/groups`, `/groups/{id}` | — | Giữ nguyên. |
 | B-02 | Search theo tên | PASS | Tìm test group trả đúng 1 nguồn | `/groups?query=` | — | Giữ debounce hiện tại. |
-| B-03 | Search `@username` | PASS | `@ThuanCapital` trả đúng nguồn | `/groups?query=` | — | Regression test. |
+| B-03 | Search `@username` | PASS | `@<source>` trả đúng nguồn | `/groups?query=` | — | Regression test. |
 | B-04 | Search Chat ID | PASS | Backend và textbox hỗ trợ; detail không yêu cầu nhập lại | `/groups?query=` | — | Có thể thêm copy ID. |
 | B-05 | Filter đã bật AI/chưa bật AI/tất cả | PASS | Ba tab hoạt động | `/groups?category=ai|permissions|all` | — | Đổi label ngắn hơn trên mobile. |
 | B-06 | Filter group/supergroup/channel | MISSING | Không có control; backend không có param type | `/groups` | Medium | Multi-select type filter server-side. |
@@ -469,7 +469,7 @@ Các preview model/bulk/permission đã được Cancel. Học test group là th
 |---|---|---|
 | `/ask in:` trộn nguồn ngoài scope | Chỉ dùng <nhóm A> đúng chat ID | **FIXED** |
 | Appendix có S8–S10 không được body dùng | Chỉ append source được dùng | **FIXED** |
-| Search `@username` trả 0 | `@ThuanCapital` hoạt động | **FIXED** |
+| Search `@username` trả 0 | `@<source>` hoạt động | **FIXED** |
 | Filter Learned rỗng vì dùng sai status | Learned trả dữ liệu | **FIXED** |
 | Completed job vẫn có Retry | Không còn Retry | **FIXED** |
 | CSV chỉ 50 dòng | CSV 298 dòng | **FIXED** |

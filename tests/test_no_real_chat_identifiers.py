@@ -33,6 +33,8 @@ REAL_NAMES = (
     "SD Capital",
     "5 Phút Crypto",
     "Group_68Trading",
+    "ThuanCapital",
+    "Thuan Capital",
 )
 
 
