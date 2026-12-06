@@ -91,7 +91,7 @@ Không phát hiện mất dữ liệu, lộ secret, pending action còn treo, qu
 | C-10 | SSE | Mất kết nối và reconnect | PASS | Reload cho thấy RECONNECTING rồi LIVE sau vài giây. |
 | D-01 | Nguồn Telegram | Tìm theo tên | PASS | `<nhóm B>` trả đúng nguồn. |
 | D-02 | Nguồn Telegram | Tìm theo Chat ID | PASS | `-100XXXXXXXXXX` trả đúng <nhóm B>. |
-| D-03 | Nguồn Telegram | Tìm theo username có `@` | FAIL | `@ThuanCapital` trả 0; `ThuanCapital` trả đúng. |
+| D-03 | Nguồn Telegram | Tìm theo username có `@` | FAIL | `@<source>` trả 0; `<nguồn>` trả đúng. |
 | D-04 | Nguồn Telegram | Bộ lọc AI/có quyền/tất cả | PASS | 2 bật AI; 296 có quyền chưa bật AI; tổng 298. |
 | D-05 | Nguồn Telegram | Phân trang | PASS | 30 trang, 10 nguồn/trang; Next hoạt động. |
 | D-06 | Chi tiết nguồn | Tên/ID/type/policy/message/vector | PASS | Group test hiện ALLOW, Group AI ON, 263 MySQL/244 vector tại thời điểm mở. |
@@ -191,7 +191,7 @@ Không phát hiện mất dữ liệu, lộ secret, pending action còn treo, qu
 | UAT-M08 | Medium | Group `/ask` | Phản hồi group quá chậm, không có tiến trình | Gửi `@<owner> /ask Group này...` trong group test | <message-id> lúc <hh:mm:ss>, reply <message-id> lúc <hh:mm:ss> — 352 giây | Phản hồi/ack trong vài giây; kết quả trong SLA hợp lý | Telegram timestamps |
 | UAT-M09 | Medium | Dashboard learning | Không thấy tiến độ toàn corpus | Mở Tổng quan/Kho tri thức | Chỉ thấy total 298 và active job; không thấy 98/298 hay lý do 198 chưa học | Progress, breakdown, last successful sync, blockers, CTA | MySQL + UI |
 | UAT-M10 | Medium | AI metrics | “AI requests” không định nghĩa, lệch `/ask` | So Tổng quan với AI & RAG | `/ask` 0; AI requests 342→361 do embedding/answer | Tách Answer/Embedding/Digest/Price và ghi kỳ đo | Dashboard + `ai_usage` |
-| UAT-L01 | Low | Search groups | Placeholder nhận `@username` nhưng backend không normalize `@` | Tìm `@ThuanCapital`, rồi `ThuanCapital` | Có `@` = 0; không `@` = đúng | Hai cách đều hoạt động | Admin API username `ILIKE %query%` |
+| UAT-L01 | Low | Search groups | Placeholder nhận `@username` nhưng backend không normalize `@` | Tìm `@<source>`, rồi `<nguồn>` | Có `@` = 0; không `@` = đúng | Hai cách đều hoạt động | Admin API username `ILIKE %query%` |
 | UAT-L02 | Low | Mobile group directory | Tràn ngang và cắt cột | 390×844 → Nhóm Telegram | document 699 px trong client 375 px | Table scroll có chỉ báo hoặc card mobile, không cắt nội dung | [Ảnh mobile](output/playwright/uat-2026-07-28/.playwright-cli/page-2026-07-28T05-54-42-569Z.png) |
 | UAT-L03 | Low | Audit Log | Một reason bị lỗi encoding | Mở Audit Log | `Owner y?u c?u c?p quy?n ??c...` | UTF-8 tiếng Việt đúng | [Ảnh audit](output/playwright/uat-2026-07-28/.playwright-cli/element-2026-07-28T06-16-00-484Z.png) |
 | UAT-L04 | Low | Login onboarding | Lệnh ngắn không chạy trong PowerShell chưa activate venv | Chạy `tg-assistant dashboard-code` | Command not found; lệnh `.venv\Scripts\...exe` hoạt động | Hiển thị lệnh tuyệt đối theo project hoặc hướng dẫn activate | [Ảnh login](output/playwright/uat-2026-07-28/.playwright-cli/page-2026-07-28T05-46-54-094Z.png) |
