@@ -80,8 +80,8 @@ Như vậy một refresh incremental có thể làm giảm độ phủ vector kh
 | B-03 | SSE | Tạo preview BLOCK rồi quan sát badge pending không reload | Badge cập nhật realtime | Pending đổi 0→1 ngay, sau Cancel về 0 | PASS | — | `08-preview-block.png`; quan sát live sidebar |
 | B-04 | Scheduler/worker | Mở Scheduler & Workers | Trạng thái, queue, job, RAM/CPU/VRAM hợp lý | Scheduler connected; 6 scheduled job; queue 0; RAM 386 MB; CPU 0%; VRAM 0 B | PASS | — | `17-workers.png` |
 | B-05 | LIVE/OFFLINE/STALE | Đối chiếu status với API đang chạy và timestamp mới | LIVE khi backend đáp ứng; không tuyên bố stale sai | LIVE và timestamp cập nhật đúng khi backend online; không dừng backend để mô phỏng offline | PASS | — | Overview, Connections, Workers |
-| C-01 | Search directory | Tìm `Coin68`, `@coin68`, Chat ID `-1001300523532` | Match tên/username/ID đúng | Lần lượt 34, 3 và đúng 1 nguồn Coin68 | PASS | — | `04-groups-1440x1000.png`; browser query evidence |
-| C-02 | Filter/sort/page-size | Channel + ALLOW + Learned; sort tên tăng; 25 dòng | Server trả đúng tập và thứ tự | 51 nguồn, 25 dòng trang đầu; bắt đầu “5 Phút Crypto \| Channel” | PASS | — | `06-groups-filters-sort-pagesize.png` |
+| C-01 | Search directory | Tìm `<nhóm A>`, `@nhom_a`, Chat ID `-100XXXXXXXXXX` | Match tên/username/ID đúng | Lần lượt 34, 3 và đúng 1 nguồn <nhóm A> | PASS | — | `04-groups-1440x1000.png`; browser query evidence |
+| C-02 | Filter/sort/page-size | Channel + ALLOW + Learned; sort tên tăng; 25 dòng | Server trả đúng tập và thứ tự | 51 nguồn, 25 dòng trang đầu; bắt đầu “<nhóm E> \| Channel” | PASS | — | `06-groups-filters-sort-pagesize.png` |
 | C-03 | Tabs | Kiểm tra AI on, permission/no AI, inactivity, all | Count và nội dung tab hợp lý | AI on 2; permission/no AI 296; inactivity 22 có lý do/tuổi/tin và “Luôn giữ”; all 298 | PASS | — | Directory live |
 | C-04 | Saved view | Tạo `UAT V3 TEMP`, reload preferences | View lưu và áp dụng; có thể quản lý | View lưu được nhưng không có delete/rename/reset rõ ràng; đã xóa qua preferences API trong cleanup | PASS WITH UX ISSUE | P3 | Preferences audit; `saved_views` cuối = 0 |
 | C-05 | Density/columns | Thoáng→Gọn→Thoáng; ẩn/hiện Policy | Row/cột đổi đúng và lưu | Row cao 73→59→73; Policy ẩn/hiện đúng; cuối về default | PASS | — | Directory live |
@@ -89,15 +89,15 @@ Như vậy một refresh incremental có thể làm giảm độ phủ vector kh
 | C-07 | Responsive | Kiểm tra 1440, 1024, 390, 360 | Không page overflow/mất CTA/modal | `scrollWidth <= innerWidth` ở cả bốn; CTA/menu chính còn truy cập | PASS | — | `04-groups-1440x1000.png`, `20-knowledge-tablet-1024.png`, `21-knowledge-mobile-390.png` |
 | C-08 | Mobile menu | Mở drawer ở 390/360; thử ESC | Drawer vừa màn hình và ESC đóng | Drawer vừa chiều ngang, có overlay close; ESC không đóng ở 360 | FAIL | P2 | `22-mobile-menu-390.png`, `23-mobile-menu-escape-fails-360.png` |
 | C-09 | Touch targets | Đo control visible ở 360 | Target chính tối thiểu khoảng 44×44 | 56/118 control có một chiều <44; table/card toggle cao 38; search cao 25; checkbox 20×20 | FAIL | P2 | Browser geometry check 360×800 |
-| D-01 | Channel đã học | Mở Coin68 | Thấy rights, policy, trạng thái và số liệu | ALLOW; channel; 1.011 MySQL; 1.009 vector; 474 KB; lần học 5 ngày trước | PASS | — | `07-source-detail-coin68.png` |
+| D-01 | Channel đã học | Mở <nhóm A> | Thấy rights, policy, trạng thái và số liệu | ALLOW; channel; 1.011 MySQL; 1.009 vector; 474 KB; lần học 5 ngày trước | PASS | — | `07-source-detail-nhom-a.png` |
 | D-02 | Group đã học + `/ask` | Mở Hội cựu chiến binh C-sủi | Group learned và `/ask` rõ ràng | Learned; `/ask` ON; 1.156 MySQL; 1.003 vector | PASS | — | `11-source-detail-learned-group-ask.png` |
-| D-03 | Nguồn chưa học | Mở Coin68 Flash News | Phân biệt chưa học với lỗi/rỗng | “CHƯA HỌC”; 0 MySQL; 0 vector; không có job | PASS | — | Source detail live |
-| D-04 | AI mode | Kiểm tra các lựa chọn trên source detail | Có inherit/local-only/local-first/cloud-only/cloud-first/off và fallback | Đủ lựa chọn; provider ưu tiên OpenAI/OpenRouter và fallback switch | PASS | — | `07-source-detail-coin68.png` |
-| D-05 | Local-first tuning | Kiểm tra Saving/Balanced/Quality, filtering, top_k, token | Người dùng hiểu preset và dữ liệu cloud | Có preset; filtering; `RAG top_k`; context token; copy nói embedding Ollama và chỉ gửi đoạn RAG liên quan | PASS | — | `07-source-detail-coin68.png` |
-| D-06 | Retention/quota | Đọc ngày/tin/vector/storage | Phạm vi và đơn vị rõ | Có retention days, message, vector, storage; đủ để hiểu giới hạn nguồn | PASS | — | `07-source-detail-coin68.png` |
-| D-07 | BLOCK preview | Preview BLOCK Coin68 rồi Cancel | Hiện source/scope/warning, không thực thi | Preview đúng; pending realtime; Cancel thành công | PASS | — | `08-preview-block.png` |
-| D-08 | Leave preview | Preview leave Coin68 rồi Cancel | Nêu dữ liệu giữ lại và quyền cuối | Nêu giữ 1.011 tin/1.009 vector; cảnh báo recheck quyền; Cancel | PASS | — | `09-preview-leave.png` |
-| D-09 | Delete preview | Preview vectors-only và all; Cancel | Nêu count, scope, tính không thể hoàn tác; all cần confirm tên | Vectors-only nêu 1.011/1.009/0; all bị khóa đến khi nhập đúng “Coin68”; cả hai Cancel | PASS | — | `10-preview-delete-vectors.png`, Pending history |
+| D-03 | Nguồn chưa học | Mở <nhóm C> | Phân biệt chưa học với lỗi/rỗng | “CHƯA HỌC”; 0 MySQL; 0 vector; không có job | PASS | — | Source detail live |
+| D-04 | AI mode | Kiểm tra các lựa chọn trên source detail | Có inherit/local-only/local-first/cloud-only/cloud-first/off và fallback | Đủ lựa chọn; provider ưu tiên OpenAI/OpenRouter và fallback switch | PASS | — | `07-source-detail-nhom-a.png` |
+| D-05 | Local-first tuning | Kiểm tra Saving/Balanced/Quality, filtering, top_k, token | Người dùng hiểu preset và dữ liệu cloud | Có preset; filtering; `RAG top_k`; context token; copy nói embedding Ollama và chỉ gửi đoạn RAG liên quan | PASS | — | `07-source-detail-nhom-a.png` |
+| D-06 | Retention/quota | Đọc ngày/tin/vector/storage | Phạm vi và đơn vị rõ | Có retention days, message, vector, storage; đủ để hiểu giới hạn nguồn | PASS | — | `07-source-detail-nhom-a.png` |
+| D-07 | BLOCK preview | Preview BLOCK <nhóm A> rồi Cancel | Hiện source/scope/warning, không thực thi | Preview đúng; pending realtime; Cancel thành công | PASS | — | `08-preview-block.png` |
+| D-08 | Leave preview | Preview leave <nhóm A> rồi Cancel | Nêu dữ liệu giữ lại và quyền cuối | Nêu giữ 1.011 tin/1.009 vector; cảnh báo recheck quyền; Cancel | PASS | — | `09-preview-leave.png` |
+| D-09 | Delete preview | Preview vectors-only và all; Cancel | Nêu count, scope, tính không thể hoàn tác; all cần confirm tên | Vectors-only nêu 1.011/1.009/0; all bị khóa đến khi nhập đúng “<nhóm A>”; cả hai Cancel | PASS | — | `10-preview-delete-vectors.png`, Pending history |
 | E-01 | Embedding local | Mở AI & RAG và Local Models | Embedding Ollama local và active rõ | `nomic-embed-text:latest` hiện LOCAL/EMBED ACTIVE | PASS | — | `14-ai-rag-telemetry.png`, `15-local-models.png` |
 | E-02 | Token theo công năng | Đọc 24h usage | Có input/output/cost/error và công năng | 32.691 token; 162 embedding request/30.566 token; 1 AI answer/2.125 token; 0 lỗi | PASS | — | `14-ai-rag-telemetry.png` |
 | E-03 | LOCAL/CLOUD/LEGACY | So summary với provider/model rows | Tổng và chi tiết nhất quán, nhãn rõ | Rows phân biệt LEGACY/LOCAL; nhưng summary “1 local · 0 cloud” không phản ánh 162 legacy request | FAIL | P2 | `14-ai-rag-telemetry.png` |
@@ -254,10 +254,10 @@ Provider/model rows cho thấy 161 request `unknown · text-embedding-3-small ·
 
 | Hạng mục | Hành động trong UAT | Trạng thái cuối |
 |---|---|---|
-| Pending BLOCK Coin68 | Tạo preview rồi Cancel | Cancelled |
-| Pending leave Coin68 | Tạo preview rồi Cancel | Cancelled |
-| Pending delete vectors Coin68 | Tạo preview rồi Cancel | Cancelled |
-| Pending delete all Coin68 | Nhập đúng tên để xem impact rồi Cancel | Cancelled |
+| Pending BLOCK <nhóm A> | Tạo preview rồi Cancel | Cancelled |
+| Pending leave <nhóm A> | Tạo preview rồi Cancel | Cancelled |
+| Pending delete vectors <nhóm A> | Tạo preview rồi Cancel | Cancelled |
+| Pending delete all <nhóm A> | Nhập đúng tên để xem impact rồi Cancel | Cancelled |
 | Pending delete model `deepseek-v2:16b` | Tạo preview rồi Cancel | Cancelled; model còn nguyên |
 | Pending bulk learning 200 nguồn | Tạo preview rồi Cancel | Cancelled; không tạo bulk job |
 | Storage cleanup | Chỉ dry run rồi hủy preview | Không xóa dữ liệu |
@@ -293,7 +293,7 @@ Thư mục: `output/playwright/uat-v3-2026-07-29/`
 - `03-connections-1440x1000.png`
 - `04-groups-1440x1000.png`
 - `06-groups-filters-sort-pagesize.png`
-- `07-source-detail-coin68.png`
+- `07-source-detail-nhom-a.png`
 - `08-preview-block.png`
 - `09-preview-leave.png`
 - `10-preview-delete-vectors.png`

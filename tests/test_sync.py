@@ -126,7 +126,7 @@ def test_external_link_detection_avoids_plain_mentions_and_email() -> None:
     assert message_contains_external_link(hidden_link)
     for text in (
         "Nội dung bình thường không có link",
-        "Trao đổi với @Group_68Trading",
+        "Trao đổi với @nhom_a",
         "Email support@example.com",
         "Gửi giúp file report.pdf",
         "Dùng node.js và archive.tar.gz",

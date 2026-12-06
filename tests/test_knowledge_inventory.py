@@ -83,16 +83,16 @@ async def test_inventory_classifies_learned_not_learned_and_no_content(session) 
 def test_inventory_csv_accepts_user_notes_and_exact_excel_chat_ids() -> None:
     content = (
         "\ufeffchat_id,can_hoc,ghi_chu\n"
-        '"\'-1001315055119",CO,"ưu tiên học lại"\n'
-        '"-1,001,315,055,120.00",KHONG,"không cần"\n'
+        '"\'-1000000000001",CO,"ưu tiên học lại"\n'
+        '"-1,000,000,000,002.00",KHONG,"không cần"\n'
     ).encode()
 
     edits = parse_learning_inventory_csv(content)
 
-    assert edits[0].chat_id == -1001315055119
+    assert edits[0].chat_id == -1000000000001
     assert edits[0].should_learn
     assert edits[0].note == "ưu tiên học lại"
-    assert edits[1].chat_id == -1001315055120
+    assert edits[1].chat_id == -1000000000002
     assert not edits[1].should_learn
 
 

@@ -38,7 +38,7 @@ async def test_second_history_delete_gets_its_own_job(tmp_path) -> None:
     database = Database(f"sqlite+aiosqlite:///{tmp_path / 'actions.db'}")
     async with database.engine.begin() as connection:
         await connection.run_sync(Base.metadata.create_all)
-    chat_id = -1001315055119
+    chat_id = -1000000000001
     now = datetime.now(UTC)
     async with database.session() as session:
         session.add(TelegramChat(chat_id=chat_id, title="Nguồn", chat_type="supergroup"))

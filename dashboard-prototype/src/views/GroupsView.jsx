@@ -694,7 +694,7 @@ function HistoryLinkDeletePreviewModal({
               onChange={(event) =>
                 onChange((current) => ({ ...current, senderQuery: event.target.value }))
               }
-              placeholder="Ví dụ: @Coin68News hoặc Coin68 News"
+              placeholder="Ví dụ: @nhom_a hoặc Nhóm A"
               aria-label="Tên hoặc handle người đăng"
             />
             <button

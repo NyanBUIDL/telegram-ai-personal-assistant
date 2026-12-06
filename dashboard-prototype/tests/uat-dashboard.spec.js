@@ -61,8 +61,8 @@ test("owner flow uses live data and remains usable on desktop and mobile", async
 
   await openNavigationItem(page, "Nhóm Telegram");
   const search = page.getByPlaceholder(/Tìm tên/i);
-  await search.fill("@Group_68Trading");
-  await expect(page.getByText("Coin68 Community | Chat")).toBeVisible();
+  await search.fill("@nhom_a");
+  await expect(page.getByText("Nhóm A")).toBeVisible();
 
   await openNavigationItem(page, "Bộ nhớ & lưu trữ");
   await expect(page.getByText("LOCAL STORAGE · LIVE")).toBeVisible();

@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-V2 đã cải thiện rõ rệt so với lần UAT trước. Lỗi nghiêm trọng nhất của V1 — `/ask in:<chat_id>` lấy dẫn chứng ngoài phạm vi — đã được sửa và được xác nhận bằng Telegram thật: câu hỏi giới hạn vào Coin68 chỉ dùng đúng `chat_id=-1001300523532`, trả một bài Coin68 trong cửa sổ 7 ngày và không trộn nguồn khác. Search `@username`, filter Learned, CSV 298 dòng, lịch sử PendingAction, mô tả permission/learning, VRAM, storage telemetry và layout mobile 390 px cũng đã được sửa.
+V2 đã cải thiện rõ rệt so với lần UAT trước. Lỗi nghiêm trọng nhất của V1 — `/ask in:<chat_id>` lấy dẫn chứng ngoài phạm vi — đã được sửa và được xác nhận bằng Telegram thật: câu hỏi giới hạn vào <nhóm A> chỉ dùng đúng `chat_id=-100XXXXXXXXXX`, trả một bài <nhóm A> trong cửa sổ 7 ngày và không trộn nguồn khác. Search `@username`, filter Learned, CSV 298 dòng, lịch sử PendingAction, mô tả permission/learning, VRAM, storage telemetry và layout mobile 390 px cũng đã được sửa.
 
 Tuy nhiên, sản phẩm chưa đạt mục tiêu “dễ dùng cho người bình thường” và chưa hoàn chỉnh các flow quản trị được yêu cầu:
 
@@ -30,7 +30,7 @@ Không phát hiện mất dữ liệu, lộ secret, model bị xóa, provider b�
 
 | Điều kiện | Kết quả | Nhận định |
 |---|---|---|
-| AI đúng phạm vi group/channel | **PASS** | Lỗi High V1 đã sửa; live Telegram chỉ dẫn Coin68. |
+| AI đúng phạm vi group/channel | **PASS** | Lỗi High V1 đã sửa; live Telegram chỉ dẫn <nhóm A>. |
 | Dẫn nguồn tin tức | **UX ISSUE** | Link đúng và mở được; một dẫn chứng duy nhất vẫn mang số `[S9]`. |
 | Unified brain bao phủ nguồn được cấp quyền | **PARTIAL** | 98/298 Learned; 100 nguồn có AUTO_KNOWLEDGE. |
 | Người mới thao tác không cần Chat ID | **PARTIAL** | Search/mở chi tiết tốt; các flow dọn dẹp/xóa/tài liệu/bulk còn thiếu. |
@@ -171,9 +171,9 @@ Không có lỗi console sau reload đã đăng nhập. Lỗi 401 duy nhất ở
 |---|---|---|---|---|---|---|
 | G-01 | OpenAI/OpenRouter/Ollama/OFF | PARTIAL | UI có 4 lựa chọn; current OpenAI; không đổi provider thật | `/ai/config`, `/ai/provider` | — | Thêm preview tác động trước đổi embedding provider. |
 | G-02 | AI mode riêng group/fallback | PASS | Detail có inherit/local/cloud/local-first/cloud-first/off và mô tả | `/groups/{id}/ai-route` | — | Cảnh báo reindex khi đổi embedding. |
-| G-03 | `/ask in:<chat_id>` đúng scope | PASS | Message 430123→430124 chỉ dùng Coin68; DB xác nhận source message thuộc đúng chat | RAG private bot | — | Giữ integration test. |
+| G-03 | `/ask in:<chat_id>` đúng scope | PASS | Message 430123→430124 chỉ dùng <nhóm A>; DB xác nhận source message thuộc đúng chat | RAG private bot | — | Giữ integration test. |
 | G-04 | Cửa sổ 7 ngày | PASS | Citation đăng 27/7 khi hỏi 28/7; DB timestamp khớp | RAG | — | Hiển thị window trong ack. |
-| G-05 | Tin tức có nguồn mở được | PASS | `https://t.me/coin68/26454` đúng bài | RAG citation | — | Giữ direct link. |
+| G-05 | Tin tức có nguồn mở được | PASS | `https://t.me/nhom_a/1` đúng bài | RAG citation | — | Giữ direct link. |
 | G-06 | Chỉ append nguồn được dùng | PASS | V2 chỉ append một source được body tham chiếu | RAG citation | — | Regression test. |
 | G-07 | Số citation dễ hiểu | UX ISSUE | Chỉ có một dòng nhưng mang nhãn `[S9]` | RAG citation numbering | Low | Renumber appendix liên tục từ S1 sau khi lọc. |
 | G-08 | Ack khi xử lý lâu | UX ISSUE | 16 giây từ request đến reply, không có “đang xử lý” | Control bot | Medium | Ack trong 1–2 giây, sau đó edit/send kết quả. |
@@ -467,7 +467,7 @@ Các preview model/bulk/permission đã được Cancel. Học test group là th
 
 | Hạng mục V1 | V2 | Kết quả |
 |---|---|---|
-| `/ask in:` trộn nguồn ngoài scope | Chỉ dùng Coin68 đúng chat ID | **FIXED** |
+| `/ask in:` trộn nguồn ngoài scope | Chỉ dùng <nhóm A> đúng chat ID | **FIXED** |
 | Appendix có S8–S10 không được body dùng | Chỉ append source được dùng | **FIXED** |
 | Search `@username` trả 0 | `@ThuanCapital` hoạt động | **FIXED** |
 | Filter Learned rỗng vì dùng sai status | Learned trả dữ liệu | **FIXED** |

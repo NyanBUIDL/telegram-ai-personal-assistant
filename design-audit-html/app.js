@@ -126,8 +126,8 @@ const priorityContent = {
 
 const knowledgeSources = [
   {
-    id: "-1001928374651",
-    title: "Upside — Chat",
+    id: "-100XXXXXXXXXX",
+    title: "<nhóm A>",
     type: "supergroup",
     status: "learned",
     statusLabel: "Đã học",
@@ -138,8 +138,8 @@ const knowledgeSources = [
     note: "AUTO ON · đồng bộ ổn định",
   },
   {
-    id: "-1002056783490",
-    title: "Phốt Việt Nam — Thời sự 24/7",
+    id: "-100YYYYYYYYYY",
+    title: "<nhóm B>",
     type: "channel",
     status: "queued",
     statusLabel: "Đang chờ",
@@ -150,8 +150,8 @@ const knowledgeSources = [
     note: "Chờ worker embedding",
   },
   {
-    id: "-1001765432981",
-    title: "X201 Labs",
+    id: "-100ZZZZZZZZZZ",
+    title: "<nhóm C>",
     type: "group",
     status: "failed",
     statusLabel: "Lỗi",
@@ -162,8 +162,8 @@ const knowledgeSources = [
     note: "Timeout khi đọc media · có thể retry",
   },
   {
-    id: "-1001689345720",
-    title: "NGHIÊN TRADING CHANNEL",
+    id: "-100WWWWWWWWWW",
+    title: "<nhóm D>",
     type: "channel",
     status: "learned",
     statusLabel: "Đã học",
