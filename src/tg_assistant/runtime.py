@@ -2492,63 +2492,45 @@ class Application:
                             }
                         elif action.action_type == "delete_history_link_posts":
                             chat_id = int(action.chat_id)
-                            active_jobs = list(
-                                (
-                                    await session.scalars(
-                                        select(BackgroundJob).where(
-                                            BackgroundJob.job_type == "history_link_delete",
-                                            BackgroundJob.status.in_(("queued", "running")),
-                                        )
-                                    )
-                                ).all()
+                            # A queued or running delete for this chat is a different
+                            # confirmed selection. Reusing it would mark this action
+                            # executed without ever deleting its posts.
+                            job = BackgroundJob(
+                                job_type="history_link_delete",
+                                payload={
+                                    "action_id": action.action_id,
+                                    "chat_id": chat_id,
+                                    "owner_id": action.requested_by,
+                                    "mode": str(action.payload["mode"]),
+                                    "keyword_terms": list(
+                                        action.payload.get("keyword_terms", [])
+                                    ),
+                                    "sender_ids": list(action.payload.get("sender_ids", [])),
+                                    "selection_type": str(
+                                        action.payload.get("selection_type", "all_matching")
+                                    ),
+                                    "selected_message_ids": list(
+                                        action.payload.get("selected_message_ids", [])
+                                    ),
+                                    "excluded_message_ids": list(
+                                        action.payload.get("excluded_message_ids", [])
+                                    ),
+                                    "max_message_id": int(action.payload["max_message_id"]),
+                                    "candidate_count": int(
+                                        action.payload["candidate_count"]
+                                    ),
+                                    "scan_cursor": 0,
+                                    "scanned": 0,
+                                    "deleted": 0,
+                                    "phase": "queued",
+                                    "progress": 0,
+                                    "progress_note": "Chờ worker xóa các post trong phạm vi preview.",
+                                },
+                                status="queued",
+                                max_attempts=5,
                             )
-                            existing_job = next(
-                                (
-                                    item
-                                    for item in active_jobs
-                                    if str((item.payload or {}).get("chat_id")) == str(chat_id)
-                                ),
-                                None,
-                            )
-                            if existing_job:
-                                job = existing_job
-                            else:
-                                job = BackgroundJob(
-                                    job_type="history_link_delete",
-                                    payload={
-                                        "action_id": action.action_id,
-                                        "chat_id": chat_id,
-                                        "owner_id": action.requested_by,
-                                        "mode": str(action.payload["mode"]),
-                                        "keyword_terms": list(
-                                            action.payload.get("keyword_terms", [])
-                                        ),
-                                        "sender_ids": list(action.payload.get("sender_ids", [])),
-                                        "selection_type": str(
-                                            action.payload.get("selection_type", "all_matching")
-                                        ),
-                                        "selected_message_ids": list(
-                                            action.payload.get("selected_message_ids", [])
-                                        ),
-                                        "excluded_message_ids": list(
-                                            action.payload.get("excluded_message_ids", [])
-                                        ),
-                                        "max_message_id": int(action.payload["max_message_id"]),
-                                        "candidate_count": int(
-                                            action.payload["candidate_count"]
-                                        ),
-                                        "scan_cursor": 0,
-                                        "scanned": 0,
-                                        "deleted": 0,
-                                        "phase": "queued",
-                                        "progress": 0,
-                                        "progress_note": "Chờ worker xóa các post trong phạm vi preview.",
-                                    },
-                                    status="queued",
-                                    max_attempts=5,
-                                )
-                                session.add(job)
-                                await session.flush()
+                            session.add(job)
+                            await session.flush()
                             action.payload = {
                                 **action.payload,
                                 "job_id": job.id,
