@@ -5011,10 +5011,14 @@ class ControlBot:
         async def confirm(message: Message, command: CommandObject) -> None:
             if not self._owner(message):
                 return await self._deny(message)
-            async with self.database.session() as session:
-                action = await self.actions.confirm(
-                    session, (command.args or "").strip(), self.owner_id
-                )
+            try:
+                async with self.database.session() as session:
+                    action = await self.actions.confirm(
+                        session, (command.args or "").strip(), self.owner_id
+                    )
+            except (PermissionError, TimeoutError, ValueError) as exc:
+                await message.answer(str(exc))
+                return
             await message.answer(
                 f"Đã xác nhận {action.action_id}; worker sẽ thực thi sau khi kiểm tra quyền lần cuối."
             )
