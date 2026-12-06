@@ -2953,16 +2953,15 @@ class Application:
                             try:
                                 await self.bot.bot.send_message(
                                     action.requested_by,
-                                    "ĐÃ HỌC XONG GROUP\n\n"
+                                    "ĐANG HỌC GROUP\n\n"
                                     f"Group: {chat.title or chat.chat_id}\n"
-                                    f"Đồng bộ MySQL: {action.payload.get('synced_count', 0)} tin\n"
-                                    f"Embedding: {action.payload.get('indexed_count', 0)} tin\n\n"
-                                    "Các tin mới sẽ tiếp tục được đưa vào kho kiến thức. "
-                                    "Bạn có thể dùng “Hỏi AI” ngay.",
+                                    "Job học đã được xếp hàng. Đồng bộ MySQL và embedding "
+                                    "chưa chạy xong.\n"
+                                    "Khi job hoàn tất, dữ liệu mới sẽ nằm trong kho kiến thức.",
                                 )
                             except Exception as exc:
                                 log.warning(
-                                    "knowledge_completion_notice_failed",
+                                    "knowledge_queue_notice_failed",
                                     action_id=action.action_id,
                                     error=str(redact(str(exc))),
                                 )
