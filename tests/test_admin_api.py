@@ -23,9 +23,9 @@ async def admin_client(tmp_path):
     async with database.session() as session:
         session.add(
             TelegramChat(
-                chat_id=-1001315055119,
-                title="Coin68 Community | Chat",
-                username="Group_68Trading",
+                chat_id=-1000000000001,
+                title="Nhóm A",
+                username="nhom_a",
                 chat_type="supergroup",
             )
         )
@@ -113,7 +113,7 @@ async def test_admin_api_requires_login_and_csrf(admin_client) -> None:
 
     groups = await client.get("/api/v1/groups")
     assert groups.status_code == 200
-    assert groups.json()["items"][0]["title"] == "Coin68 Community | Chat"
+    assert groups.json()["items"][0]["title"] == "Nhóm A"
 
     action_body = {
         "action_type": "set_chat_allowed",
@@ -121,17 +121,17 @@ async def test_admin_api_requires_login_and_csrf(admin_client) -> None:
         "preview": "Cho phép group",
     }
     missing_csrf = await client.post(
-        "/api/v1/groups/-1001315055119/actions",
+        "/api/v1/groups/-1000000000001/actions",
         json=action_body,
     )
     assert missing_csrf.status_code == 403
 
     created = await client.post(
-        "/api/v1/groups/-1001315055119/actions",
+        "/api/v1/groups/-1000000000001/actions",
         json=action_body,
         headers={
             "X-CSRF-Token": csrf,
-            "Referer": "http://127.0.0.1:8765/groups/-1001315055119",
+            "Referer": "http://127.0.0.1:8765/groups/-1000000000001",
         },
     )
     assert created.status_code == 201
@@ -158,7 +158,7 @@ async def test_admin_api_creates_backfill_preview_and_exports_history(admin_clie
         json={"code": dashboard_login_code(secret)},
     )
     csrf = login.json()["csrf_token"]
-    chat_id = -1001315055119
+    chat_id = -1000000000001
 
     created = await client.post(
         f"/api/v1/groups/{chat_id}/actions",
@@ -188,7 +188,7 @@ async def test_admin_api_creates_backfill_preview_and_exports_history(admin_clie
 
 async def test_admin_api_lists_and_previews_selected_history_link_posts(admin_client) -> None:
     client, secret = admin_client
-    chat_id = -1001315055119
+    chat_id = -1000000000001
     async with client._transport.app.state.admin_context.database.session() as session:
         session.add_all(
             [
@@ -331,7 +331,7 @@ async def test_admin_api_knowledge_coverage_export_and_enable_all_preview(
     )
     csrf = login.json()["csrf_token"]
 
-    search = await client.get("/api/v1/groups", params={"query": "@Group_68Trading"})
+    search = await client.get("/api/v1/groups", params={"query": "@nhom_a"})
     assert search.status_code == 200
     assert search.json()["total"] == 1
 
@@ -351,7 +351,7 @@ async def test_admin_api_knowledge_coverage_export_and_enable_all_preview(
 
     exported = await client.get("/api/v1/knowledge/sources/export")
     assert exported.status_code == 200
-    assert "Coin68 Community | Chat" in exported.content.decode("utf-8-sig")
+    assert "Nhóm A" in exported.content.decode("utf-8-sig")
 
     action = await client.post(
         "/api/v1/knowledge/enable-all-action",
@@ -359,7 +359,7 @@ async def test_admin_api_knowledge_coverage_export_and_enable_all_preview(
     )
     assert action.status_code == 201
     assert action.json()["status"] == "pending"
-    assert action.json()["payload"]["chat_ids"] == [-1001315055119]
+    assert action.json()["payload"]["chat_ids"] == [-1000000000001]
     assert "1 group/channel" in action.json()["preview"]
 
 
@@ -394,7 +394,7 @@ async def test_admin_api_operational_filters_selection_preferences_and_docs(
         "knowledge_page_size": 50,
         "visible_group_columns": ["policy", "learning"],
         "saved_views": [{"name": "Supergroup", "page": "groups", "state": {}}],
-        "always_keep_chat_ids": [-1001315055119],
+        "always_keep_chat_ids": [-1000000000001],
         "ignored_recommendation_chat_ids": [],
     }
     saved = await client.put("/api/v1/preferences", json=preferences, headers=headers)
@@ -403,14 +403,14 @@ async def test_admin_api_operational_filters_selection_preferences_and_docs(
 
     selection = await client.post(
         "/api/v1/knowledge/enable-selection-action",
-        json={"chat_ids": [-1001315055119], "limit": 500},
+        json={"chat_ids": [-1000000000001], "limit": 500},
         headers=headers,
     )
     assert selection.status_code == 201
-    assert selection.json()["payload"]["chat_ids"] == [-1001315055119]
+    assert selection.json()["payload"]["chat_ids"] == [-1000000000001]
 
     note = await client.put(
-        "/api/v1/knowledge/sources/-1001315055119/note",
+        "/api/v1/knowledge/sources/-1000000000001/note",
         json={"note": "Nguồn cần ưu tiên"},
         headers=headers,
     )
@@ -418,7 +418,7 @@ async def test_admin_api_operational_filters_selection_preferences_and_docs(
     assert note.json()["owner_note"] == "Nguồn cần ưu tiên"
 
     delete_preview = await client.post(
-        "/api/v1/knowledge/sources/-1001315055119/delete-preview",
+        "/api/v1/knowledge/sources/-1000000000001/delete-preview",
         json={"scope": "vectors_only"},
         headers=headers,
     )
@@ -517,7 +517,7 @@ def test_learning_job_json_preserves_reconciliation_warning_contract() -> None:
 async def test_history_sender_filter_uses_marked_telegram_ids(admin_client) -> None:
     """Channel sender IDs must match the marked IDs stored on messages."""
     client, secret = admin_client
-    group_id = -1001315055119
+    group_id = -1000000000001
     marked_sender = -1009876543210
     bare_sender = 9876543210
     sign_stripped = 1009876543210

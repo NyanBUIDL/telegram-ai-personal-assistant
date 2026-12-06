@@ -252,9 +252,9 @@ QUY ƯỚC
 <...> là giá trị bắt buộc; [...] là tùy chọn. Không nhập nguyên dấu < > hoặc [ ].
 
 Ví dụ cấp quyền an toàn:
-/group_allow -1001234567890
+/group_allow -100XXXXXXXXXX
 /confirm <action_id bot vừa trả>
-/permission_template -1001234567890 knowledge
+/permission_template -100XXXXXXXXXX knowledge
 /confirm <action_id bot vừa trả>
 
 Mẫu knowledge cho phép đọc, đồng bộ, tìm kiếm và tóm tắt nhưng không cấp quyền gửi hoặc xóa tin.""",
@@ -3361,7 +3361,7 @@ class ControlBot:
             await self.bot.send_message(
                 callback.from_user.id,
                 "Nhập một phần tên group, @username hoặc Chat ID. "
-                "Ví dụ: Coin68 hoặc @Group_68Trading.",
+                "Ví dụ: <nhóm A> hoặc @nhom_a.",
                 reply_markup=InlineKeyboardMarkup(
                     inline_keyboard=[
                         [

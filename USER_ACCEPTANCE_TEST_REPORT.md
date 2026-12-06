@@ -14,14 +14,14 @@ Dashboard vận hành được, đăng nhập và bảo vệ phiên tốt, dữ 
 Tuy nhiên, mục tiêu “một bộ não thống nhất từ tất cả nguồn được cấp quyền” **mới đạt một phần, ước tính khoảng 65%**:
 
 - Chỉ 100/298 nguồn bật `auto_knowledge`; 98 nguồn Learned, 2 nguồn `no_content`, còn 198 nguồn `not_learned`.
-- Bộ lọc phạm vi `in:<chat_id>` chỉ áp dụng đúng ở nhánh keyword nhưng không được truyền vào nhánh vector. Một câu hỏi giới hạn vào Coin68 lại đính kèm nguồn từ nhiều group/channel khác.
+- Bộ lọc phạm vi `in:<chat_id>` chỉ áp dụng đúng ở nhánh keyword nhưng không được truyền vào nhánh vector. Một câu hỏi giới hạn vào <nhóm A> lại đính kèm nguồn từ nhiều group/channel khác.
 - Dashboard chưa giải thích bản chất “học dữ liệu”, chưa hiển thị rõ tiến độ 98/298 và lý do 198 nguồn chưa học.
 
 **Tổng ma trận kiểm thử (110 ca):** PASS = **75**, PARTIAL = **18**, FAIL = **11**, NOT TESTED = **6**.
 
 Ba vấn đề quan trọng nhất:
 
-1. **High — truy xuất sai phạm vi:** `in:-1001300523532` vẫn lấy dẫn chứng từ các nguồn khác.
+1. **High — truy xuất sai phạm vi:** `in:-100XXXXXXXXXX` vẫn lấy dẫn chứng từ các nguồn khác.
 2. **High — kho tri thức chưa bao phủ toàn bộ:** 198/298 nguồn chưa học, chỉ 100 nguồn bật auto-knowledge.
 3. **Medium — khả năng quan sát/điều khiển learning gây sai lệch:** bộ lọc “Đã học” trả rỗng; job Completed vẫn có thể Retry; tiến độ tổng thể không được trình bày.
 
@@ -32,8 +32,8 @@ Không phát hiện mất dữ liệu, lộ secret, pending action còn treo, qu
 | Câu hỏi mục tiêu | Đánh giá | Bằng chứng thực tế |
 |---|---|---|
 | Dữ liệu nhiều group/channel đã hợp nhất thành một kho tri thức chưa? | **PARTIAL** | Một collection Qdrant đang hoạt động, payload giữ `chat_id/message_id`; MySQL có 298 nguồn. Tuy nhiên chỉ 100 nguồn bật auto-knowledge, 98 Learned. |
-| Tin mới có tự động cập nhật không? | **PASS** | Trong lúc kiểm thử, tổng message tăng 85.547 → 85.579; J2TEAM tăng cả MySQL lẫn vector; latest message 13:15:37 ICT. |
-| Truy xuất có đúng phạm vi không? | **FAIL** | Hỏi `in:-1001300523532` trả lời không có dữ liệu Coin68 nhưng đính kèm 10 nguồn ngoài Coin68. |
+| Tin mới có tự động cập nhật không? | **PASS** | Trong lúc kiểm thử, tổng message tăng 85.547 → 85.579; <nhóm B> tăng cả MySQL lẫn vector; latest message 13:15:37 ICT. |
+| Truy xuất có đúng phạm vi không? | **FAIL** | Hỏi `in:-100XXXXXXXXXX` trả lời không có dữ liệu <nhóm A> nhưng đính kèm 10 nguồn ngoài <nhóm A>. |
 | Có ưu tiên 7 ngày gần nhất không? | **PASS** | `/ask` toàn cục chỉ dùng tin 22–25/07 khi hỏi ngày 28/07; code và truy vấn đều giới hạn rolling 7×24h. |
 | Có loại trùng không? | **PASS/PARTIAL** | MySQL không có khóa `(chat_id,message_id)` trùng; digest ngày loại 8/296 tin. Chưa mở trực tiếp Qdrant đang bị process giữ lock để quét toàn bộ vector. |
 | Tin tức có nguồn không? | **PARTIAL** | `/ask` có link trực tiếp; digest có 22 link tương ứng 22 dẫn chứng. Nhưng `/ask` toàn cục đính kèm S8–S10 dù nội dung chỉ tham chiếu S1–S7. |
@@ -89,8 +89,8 @@ Không phát hiện mất dữ liệu, lộ secret, pending action còn treo, qu
 | C-08 | Tổng quan | Scheduler/worker | PASS | Healthy, không có queue/running/failed cuối phiên. |
 | C-09 | SSE | Dữ liệu tự cập nhật | PASS | Message/vector tăng trong phiên; pending badge đổi khi tạo/hủy action. |
 | C-10 | SSE | Mất kết nối và reconnect | PASS | Reload cho thấy RECONNECTING rồi LIVE sau vài giây. |
-| D-01 | Nguồn Telegram | Tìm theo tên | PASS | `J2TEAM` trả đúng nguồn. |
-| D-02 | Nguồn Telegram | Tìm theo Chat ID | PASS | `-1001227549557` trả đúng J2TEAM. |
+| D-01 | Nguồn Telegram | Tìm theo tên | PASS | `<nhóm B>` trả đúng nguồn. |
+| D-02 | Nguồn Telegram | Tìm theo Chat ID | PASS | `-100XXXXXXXXXX` trả đúng <nhóm B>. |
 | D-03 | Nguồn Telegram | Tìm theo username có `@` | FAIL | `@ThuanCapital` trả 0; `ThuanCapital` trả đúng. |
 | D-04 | Nguồn Telegram | Bộ lọc AI/có quyền/tất cả | PASS | 2 bật AI; 296 có quyền chưa bật AI; tổng 298. |
 | D-05 | Nguồn Telegram | Phân trang | PASS | 30 trang, 10 nguồn/trang; Next hoạt động. |
@@ -102,10 +102,10 @@ Không phát hiện mất dữ liệu, lộ secret, pending action còn treo, qu
 | E-01 | Kho hợp nhất | Nhiều group/channel vào MySQL | PASS | 298 nguồn, 85.579 message cuối phiên. |
 | E-02 | Kho hợp nhất | Bao phủ vào vector knowledge | PARTIAL | Có shared store nhưng chỉ 100 nguồn auto-knowledge, 98 Learned. |
 | E-03 | Metadata | Nguồn, thời gian, message ID/link | PASS | RAG evidence giữ chat ID, title, timestamp, message ID và URL khi khả dụng. |
-| E-04 | Incremental learning | Tin mới làm giàu kho hiện tại | PASS | J2TEAM MySQL 1.697→1.705 và vector 1.512→1.516 trong phiên. |
+| E-04 | Incremental learning | Tin mới làm giàu kho hiện tại | PASS | <nhóm B> MySQL 1.697→1.705 và vector 1.512→1.516 trong phiên. |
 | E-05 | Chống trùng | Không tạo message/vector trùng | PARTIAL | MySQL duplicate key = 0; point ID dựa DB row. Chưa quét full Qdrant trực tiếp do store đang mở. |
 | E-06 | RAG | Hỏi toàn cục | PASS | Trả lời crypto từ nhiều nguồn thật, 5.258 ký tự, 2 message. |
-| E-07 | RAG scope | Hỏi `in:<channel>` | FAIL | Trộn J2TEAM/SD Capital/test group/5 Phút Crypto… ngoài Coin68. |
+| E-07 | RAG scope | Hỏi `in:<channel>` | FAIL | Trộn <nhóm B>/<nhóm D>/test group/<nhóm E>… ngoài <nhóm A>. |
 | E-08 | Group context | “Group này đang thảo luận chủ đề gì?” | PARTIAL | Nội dung đúng group test nhưng phản hồi sau 5 phút 52 giây. |
 | E-09 | Sender scope | “@username đã nói gì?” trên Telegram thật | NOT TESTED | Không có tài khoản test thứ hai phù hợp để tạo update độc lập; không gửi vào group công cộng. |
 | E-10 | Multi-source | Hỏi về một chủ đề/dự án dùng nhiều nguồn | PASS | Câu hỏi crypto tổng hợp được nhiều nguồn và phân loại chủ đề. |
@@ -179,7 +179,7 @@ Không phát hiện mất dữ liệu, lộ secret, pending action còn treo, qu
 
 | ID | Mức độ | Màn hình/luồng | Vấn đề | Các bước tái hiện | Thực tế | Mong đợi | Bằng chứng |
 |---|---|---|---|---|---|---|---|
-| UAT-H01 | High | Telegram `/ask` scoped RAG | Bộ lọc `in:<chat_id>` không giới hạn nhánh vector | Private bot: `/ask in:-1001300523532 ... Chỉ dùng channel này` | Nói không có Coin68 nhưng phụ lục có 10 nguồn J2TEAM, SD Capital, test group, 5 Phút Crypto… | Keyword và vector cùng bị giới hạn đúng channel; nếu thiếu dữ liệu thì không kèm nguồn ngoài scope | Telegram 430113→430114; `src/tg_assistant/ai/rag.py` dùng `allowed` chung cho vector, trong khi parser scope chỉ nằm ở `services/search.py` |
+| UAT-H01 | High | Telegram `/ask` scoped RAG | Bộ lọc `in:<chat_id>` không giới hạn nhánh vector | Private bot: `/ask in:-100XXXXXXXXXX ... Chỉ dùng channel này` | Nói không có <nhóm A> nhưng phụ lục có 10 nguồn <nhóm B>, <nhóm D>, test group, <nhóm E>… | Keyword và vector cùng bị giới hạn đúng channel; nếu thiếu dữ liệu thì không kèm nguồn ngoài scope | Telegram 430113→430114; `src/tg_assistant/ai/rag.py` dùng `allowed` chung cho vector, trong khi parser scope chỉ nằm ở `services/search.py` |
 | UAT-H02 | High | Unified knowledge | Kho tri thức chưa bao phủ tất cả nguồn được quyền | So sánh groups, permissions, knowledge statuses | 298 ALLOW/search/summarize nhưng 100 auto-knowledge; 98 Learned, 198 Not learned, 2 No content | Mục tiêu release phải có kế hoạch/tiến độ bao phủ tất cả nguồn được phép học | MySQL checkpoint 13:15 ICT |
 | UAT-M01 | Medium | `/ask` news citations | Đính kèm nguồn không được dùng trong câu trả lời | Hỏi tin crypto 7 ngày | Body chỉ tham chiếu S1–S7; appendix vẫn có S8–S10 | Chỉ đính kèm dẫn chứng được tham chiếu hoặc liên quan trực tiếp | Telegram 430110→430111/430112 |
 | UAT-M02 | Medium | Kho tri thức | Filter “Đã học” dùng sai status | Chọn “Đã học” | Empty state dù DB có 98 `learned` | Dùng `learned`, trả 98 nguồn | [Ảnh filter](output/playwright/uat-2026-07-28/.playwright-cli/page-2026-07-28T06-11-53-349Z.png); `KnowledgeView.jsx` option=`completed` |
@@ -297,7 +297,7 @@ Sau khi sửa UAT-H01, có kế hoạch hoàn tất/giải thích coverage 298 n
 | Luồng | Request | Response | Kết quả |
 |---|---:|---:|---|
 | `/ask` crypto toàn cục 7 ngày | 430110 | 430111–430112 | Relevant, 5.258 ký tự, 10 citation; 3 citation không được body dùng |
-| `/ask in:-1001300523532` | 430113 | 430114 | Fail scope: trộn nguồn ngoài Coin68 |
+| `/ask in:-100XXXXXXXXXX` | 430113 | 430114 | Fail scope: trộn nguồn ngoài <nhóm A> |
 | Group test current context | 430115 | 430116 | Đúng ngữ cảnh, latency 352 giây |
 | `/digest today` | 430117 | 430118–430120 | 298/298 nguồn; 296 tin; 8 trùng; 22 link |
 

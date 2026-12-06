@@ -124,13 +124,13 @@ def test_group_answer_removes_source_codes_and_evidence_appendix() -> None:
 
 def test_telegram_message_url_for_public_and_private_sources() -> None:
     public = TelegramChat(
-        chat_id=-1001315055119,
-        title="Coin68",
-        username="Group_68Trading",
+        chat_id=-1000000000001,
+        title="Nhóm A",
+        username="nhom_a",
         chat_type="supergroup",
     )
     private = TelegramChat(
-        chat_id=-1001315055119,
+        chat_id=-1000000000001,
         title="Private",
         chat_type="supergroup",
     )
@@ -140,8 +140,8 @@ def test_telegram_message_url_for_public_and_private_sources() -> None:
         chat_type="group",
     )
 
-    assert telegram_message_url(public, 123) == "https://t.me/Group_68Trading/123"
-    assert telegram_message_url(private, 456) == "https://t.me/c/1315055119/456"
+    assert telegram_message_url(public, 123) == "https://t.me/nhom_a/123"
+    assert telegram_message_url(private, 456) == "https://t.me/c/0000000001/456"
     assert telegram_message_url(basic_group, 789) is None
 
 

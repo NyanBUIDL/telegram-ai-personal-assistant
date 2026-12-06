@@ -36,7 +36,7 @@ from tg_assistant.telegram.control_bot import (
 
 def test_group_summary_puts_name_before_id() -> None:
     chat = TelegramChat(
-        chat_id=-1001234567890,
+        chat_id=-1000000000001,
         title="Nhóm dự án",
         username="du_an",
         chat_type="supergroup",
@@ -45,7 +45,7 @@ def test_group_summary_puts_name_before_id() -> None:
     summary = format_chat_summary(chat, allowed=True)
 
     assert summary.startswith("Tên: Nhóm dự án\n")
-    assert "ID: -1001234567890" in summary
+    assert "ID: -1000000000001" in summary
     assert "Trạng thái: ALLOW" in summary
     assert "Username: @du_an" in summary
     assert summary.index("Tên:") < summary.index("ID:")
