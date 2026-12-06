@@ -8,6 +8,7 @@ from tg_assistant.db.models import TelegramChat, TelegramMessage
 from tg_assistant.policy import PolicyEngine
 from tg_assistant.services.daily_digest import (
     DigestItem,
+    DigestSourceStats,
     deduplicate_digest_items,
     digest_citation_priority,
     digest_source_list,
@@ -70,6 +71,39 @@ def test_daily_digest_prioritizes_coin68_direct_publisher() -> None:
 
     assert digest_citation_priority(coin68) == "primary_publisher"
     assert selected[0].chat_id == coin68.chat_id
+
+
+def test_digest_orders_naive_utc_timestamps_by_recency() -> None:
+    older = DigestItem(
+        -1,
+        1,
+        "Nguồn cũ",
+        None,
+        "group",
+        "Tin cũ đủ dài để được chọn vào bản tin ngày.",
+        datetime(2026, 1, 1),
+    )
+    newer = DigestItem(
+        -2,
+        2,
+        "Nguồn mới",
+        None,
+        "group",
+        "Tin mới đủ dài để được chọn vào bản tin ngày.",
+        datetime(2026, 6, 1),
+    )
+    stats = {
+        -1: DigestSourceStats("Nguồn cũ", None, "group"),
+        -2: DigestSourceStats("Nguồn mới", None, "group"),
+    }
+
+    selected = select_digest_context(
+        [older, newer],
+        stats,
+        max_context_chars=len(older.text) + 270,
+    )
+
+    assert selected[0].message_id == newer.message_id
 
 
 def test_daily_digest_replaces_matching_repost_citation_with_coin68() -> None:
