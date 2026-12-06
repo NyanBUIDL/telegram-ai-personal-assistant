@@ -34,9 +34,12 @@ qdrant_data/
 .tg-assistant.lock
 .tg-assistant.pid
 
-# Dependencies and build outputs (including dashboard-prototype/node_modules and dist/)
+# Dependencies and build outputs. The shipped admin UI under
+# dashboard-prototype/dist/ stays tracked so start.bat can serve it.
 **/node_modules/
 dist/
+!dashboard-prototype/dist/
+!dashboard-prototype/dist/**
 build/
 .next/
 .nuxt/
