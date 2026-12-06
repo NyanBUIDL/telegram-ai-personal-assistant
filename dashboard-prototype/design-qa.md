@@ -6,8 +6,7 @@
 - Local preview: `http://127.0.0.1:4173/`
 - Desktop viewport: 1440 × 1000
 - Mobile viewport: 390 × 844
-- Desktop screenshot: `output/playwright/final-backend-aligned-desktop.png`
-- Mobile screenshot: `output/playwright/final-backend-aligned-mobile.png`
+- Ảnh chụp desktop/mobile trong `output/playwright/` đã gỡ vì chứa dữ liệu cá nhân.
 - QA state: Overview, 24H, three PendingActions, data simulation enabled
 
 ## Kết quả giao diện

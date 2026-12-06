@@ -22,6 +22,7 @@ REAL_IDS = (
     "-1001315055120",
 )
 OWNER_ID = "11343" + "27192"
+OWNER_HANDLE = "Brian" + "Nguyen0x"
 EXTRA_CHANNEL_IDS = (
     _marked("1345645558"),
     _marked("1689345720"),
@@ -52,7 +53,7 @@ def test_leaked_captures_and_owner_identifiers_are_gone() -> None:
         assert leftover == []
     skip = {".git", ".venv", "node_modules", "__pycache__"}
     text_suffixes = {".py", ".md", ".yml", ".yaml", ".js", ".jsx", ".html", ".css", ".json", ".txt", ".log", ".toml"}
-    forbidden = (OWNER_ID, *EXTRA_CHANNEL_IDS, _marked("1315055119"))
+    forbidden = (OWNER_ID, OWNER_HANDLE, *EXTRA_CHANNEL_IDS, _marked("1315055119"))
     for path in ROOT.rglob("*"):
         if not path.is_file() or any(part in skip for part in path.parts):
             continue
