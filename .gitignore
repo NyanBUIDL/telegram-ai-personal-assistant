@@ -60,6 +60,7 @@ dashboard-prototype/qa/
 dashboard-prototype/audit-feature-completeness/
 design-audit-html/assets/before/
 design-audit-html/evidence/
+output/playwright/
 telegram-ai-dashboard-*.png
 USER_ACCEPTANCE_TEST_REPORT*.md
 UX_UI_DESIGN_AUDIT_REPORT.md

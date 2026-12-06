@@ -2,26 +2,20 @@
 
 ## Comparison target
 
-- Source visual truth:
-  - `assets/before/10-local-models-desktop-1440x900.png`
-  - `assets/before/16-knowledge-laptop-1024x768.png`
-  - `assets/before/08-learning-jobs-desktop-1440x900.png`
-  - `assets/before/24-overview-offline-no-feedback-desktop-1440x900.png`
-  - `assets/before/21-doc-reader-modal-mobile-small-360x800.png`
+- Ảnh Before/After đã gỡ khỏi repo vì chứa dữ liệu cá nhân. Ghi chú bên dưới giữ kết quả QA, không trỏ tới file ảnh.
 - Implementation: `http://127.0.0.1:4173/`
 - Mục tiêu so sánh: đây là corrective redesign theo audit, không phải pixel clone của
-  trạng thái lỗi. Visual truth dùng để giữ design language và chứng minh lỗi Before;
-  acceptance criteria trong audit là truth cho bố cục/hành vi After.
+  trạng thái lỗi. Acceptance criteria trong audit là truth cho bố cục/hành vi After.
 
 ## Viewport và normalization
 
 | Khu vực | CSS viewport | Source pixels | Implementation capture | DPR | Comparison |
 |---|---:|---:|---:|---:|---|
-| Local Models | 1440×900 | 1440×ảnh full-page; crop top 1440×900 | 1440×1416; crop top 1440×900 | 1 | `evidence/comparison-models-1440x900.png` |
-| Knowledge | 1024×768 | 1024×768 | 1024×1248; crop top 1024×768 | 1 | `evidence/comparison-knowledge-1024x768.png` |
-| Learning Jobs | 1440×900 | 1440×900 | 1440×1356; crop top 1440×900 | 1 | `evidence/comparison-jobs-1440x900.png` |
-| Connection | 1440×900 | 1440×900 | 1440×1327; crop top 1440×900 | 1 | `evidence/comparison-connection-1440x900.png` |
-| Modal | 360×800 | 360×800 | 360×800 | 1 | `evidence/comparison-modal-360x800.png` |
+| Local Models | 1440×900 | 1440×ảnh full-page; crop top 1440×900 | 1440×1416; crop top 1440×900 | 1 | đã gỡ |
+| Knowledge | 1024×768 | 1024×768 | 1024×1248; crop top 1024×768 | 1 | đã gỡ |
+| Learning Jobs | 1440×900 | 1440×900 | 1440×1356; crop top 1440×900 | 1 | đã gỡ |
+| Connection | 1440×900 | 1440×900 | 1440×1327; crop top 1440×900 | 1 | đã gỡ |
+| Modal | 360×800 | 360×800 | 360×800 | 1 | đã gỡ |
 
 Density được giữ ở 1 CSS px = 1 output px. Full-page implementation được crop ở
 đúng chiều cao viewport trước khi ghép side-by-side.
@@ -41,13 +35,10 @@ Density được giữ ở 1 CSS px = 1 output px. Full-page implementation đư
 
 ## Focused region evidence
 
-- Model metadata:
-  `evidence/focused-model-cards-comparison.png`.
-  Crop cho thấy trực tiếp text dính ở Before và lưới metadata có thể quét ở After.
-- Modal header:
-  `evidence/focused-modal-header-comparison.png`.
-  Crop cho thấy close control bị đẩy khỏi vùng nhìn thấy ở Before và nằm trong khung
-  với target 82×46 px ở After.
+- Model metadata: crop cho thấy trực tiếp text dính ở Before và lưới metadata có thể quét ở After.
+  File ảnh đã gỡ.
+- Modal header: crop cho thấy close control bị đẩy khỏi vùng nhìn thấy ở Before và nằm trong khung
+  với target 82×46 px ở After. File ảnh đã gỡ.
 - Không cần crop bổ sung cho Jobs/Connection vì status/progress/stale label đã đủ lớn
   và đọc rõ trong full-view comparison.
 
