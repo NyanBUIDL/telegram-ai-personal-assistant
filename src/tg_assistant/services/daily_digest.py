@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -211,8 +211,8 @@ def select_digest_context(
         by_source.setdefault(item.chat_id, []).append(item)
     def order_key(item: DigestItem) -> tuple[int, float]:
         priority = 0 if digest_citation_priority(item) == "primary_publisher" else 1
-        sent_at = item.sent_at.timestamp() if item.sent_at.tzinfo else 0.0
-        return priority, -sent_at
+        sent_at = item.sent_at if item.sent_at.tzinfo else item.sent_at.replace(tzinfo=UTC)
+        return priority, -sent_at.timestamp()
 
     representatives = sorted(
         (source_items[0] for source_items in by_source.values()),
