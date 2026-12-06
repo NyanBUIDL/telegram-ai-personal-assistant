@@ -26,8 +26,8 @@ Prototype không gọi Admin API, không đọc `.env`, không ghi database và 
 - `styles.css`: design tokens, responsive rules, font face và modal behavior.
 - `app.js`: state controls, mock state machine, table/card, selection, progress và focus trap.
 - `assets/fonts/`: Peter Obscure và Darley Sans được sao chép từ frontend hiện tại.
-- `assets/before/`: năm ảnh bằng chứng gốc lấy từ `output/playwright/audit`.
-- `evidence/`: ảnh After và contact sheet Before/After dùng cho QA.
+- Ảnh Before/After trong `assets/before/` và `evidence/` đã gỡ vì chứa dữ liệu cá nhân.
+  Prototype giữ chú thích lỗi và bản After dựng bằng HTML.
 - `DESIGN_IMPLEMENTATION_SPEC.md`: đặc tả handoff frontend/backend.
 - `design-qa.md`: kết quả visual QA và browser QA cuối.
 

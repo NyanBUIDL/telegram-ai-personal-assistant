@@ -19,8 +19,6 @@ const appState = {
 
 const priorityContent = {
   models: {
-    image: "assets/before/10-local-models-desktop-1440x900.png",
-    alt: "Ảnh audit trước khi sửa của màn Local Models",
     caption: "BEFORE · card metadata dính thành chuỗi, khó quét và so sánh.",
     rationale:
       "Tách metadata thành lưới key/value để owner nhận diện capability, RAM, VRAM và model active trong vài giây.",
@@ -43,8 +41,6 @@ const priorityContent = {
     `,
   },
   knowledge: {
-    image: "assets/before/16-knowledge-laptop-1024x768.png",
-    alt: "Ảnh audit Knowledge bị cắt nội dung tại 1024x768",
     caption: "BEFORE · KPI và bảng vượt khung, phần bên phải không thể truy cập.",
     rationale:
       "Page luôn vừa viewport; bảng là vùng duy nhất được phép cuộn ngang, còn mobile dùng card mở rộng.",
@@ -62,8 +58,6 @@ const priorityContent = {
     `,
   },
   jobs: {
-    image: "assets/before/08-learning-jobs-desktop-1440x900.png",
-    alt: "Ảnh audit Learning Jobs hiển thị Completed nhưng tiến độ 0 phần trăm",
     caption: "BEFORE · trạng thái Completed mâu thuẫn trực tiếp với progress 0%.",
     rationale:
       "Status, phase và progress có contract riêng; Completed luôn là 100%, còn unknown không bịa phần trăm.",
@@ -83,8 +77,6 @@ const priorityContent = {
     `,
   },
   connection: {
-    image: "assets/before/24-overview-offline-no-feedback-desktop-1440x900.png",
-    alt: "Ảnh audit dashboard đang offline nhưng vẫn báo LIVE",
     caption: "BEFORE · request thất bại nhưng shell vẫn báo LIVE và CONNECTED.",
     rationale:
       "Connection state machine tách API/SSE, ghi thời gian thành công cuối và chỉ báo LIVE sau EventSource open.",
@@ -104,8 +96,6 @@ const priorityContent = {
     `,
   },
   modal: {
-    image: "assets/before/21-doc-reader-modal-mobile-small-360x800.png",
-    alt: "Ảnh audit modal tài liệu bị mất nút đóng tại 360x800",
     caption: "BEFORE · toolbar modal rộng hơn viewport, nút đóng bị đẩy ra ngoài.",
     rationale:
       "Modal giới hạn theo viewport, giữ header/footer trong vùng nhìn thấy và chỉ cuộn phần nội dung.",
@@ -373,8 +363,6 @@ function updatePriority(priority) {
   if (!content) return;
   appState.priority = priority;
   setExclusiveActive($$("[data-priority]"), $(`[data-priority="${priority}"]`));
-  $("#beforeImage").src = content.image;
-  $("#beforeImage").alt = content.alt;
   $("#beforeCaption").textContent = content.caption;
   $("#priorityRationale").textContent = content.rationale;
   $("#priorityCriteria").innerHTML = content.criteria.map((item) => `<li>${item}</li>`).join("");
